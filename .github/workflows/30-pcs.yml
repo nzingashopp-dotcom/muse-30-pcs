@@ -1,0 +1,24 @@
+name: 30 PCs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pc:
+    name: PC ${{ matrix.pc }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pc: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+    steps:
+      - name: Identificar PC
+        run: |
+          echo "PC ${{ matrix.pc }} de 30"
+          hostname
+          uname -a
+          nproc
+          free -h
+          df -h /
+          sleep 30
+          echo "PC ${{ matrix.pc }} concluido"
